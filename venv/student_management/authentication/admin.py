@@ -1,9 +1,8 @@
 from django.contrib import admin
 from . models import CustomUser,Student,Teacher
+
 # Register your models here.
 admin.site.register(CustomUser)
-# admin.site.register(models.Teacher)
-# admin.site.register(Student)
 
 @admin.register(Teacher)
 class TeacherAdmin(admin.ModelAdmin):

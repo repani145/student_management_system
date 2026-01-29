@@ -7,14 +7,6 @@ def validate_user_is_admin_or_teacher_only(user):
         raise serializers.ValidationError("Only Admin or Teacher can add marks")
     return user
 
-# def marks_validator(value):
-#     if value < 0:
-#         raise serializers.ValidationError("Marks cannot be negative")
-#     if value > 100:
-#         raise serializers.ValidationError("Marks cannot exceed 100.")
-#     return value
-
-
 class MarksValidator(serializers.Serializer):
     roll_number = serializers.IntegerField(required = True,error_messages={
         "required": "roll_number is required.","null": "roll_number cannot be null.","blank": "roll_number cannot be empty."
@@ -30,14 +22,6 @@ class MarksValidator(serializers.Serializer):
             "required": "Max_marks is required.","null": "Max_marks cannot be null."})
     
 
-
-    # def validate_student_id(self,value):
-    #     try:
-    #         student = auth_models.Student.get(id=value)
-    #     except Exception as e:
-    #         return serializers.ValidationError("student id should be existed")
-    #     return student
-
     def validate_roll_number(self,value):
         try:
             student = auth_models.Student.objects.get(roll_number = value)
@@ -47,8 +31,6 @@ class MarksValidator(serializers.Serializer):
         return value
     
     def validate(self, attrs):
-        # request = self.context.get('request')
-        # validate_user_is_admin_or_teacher_only(request.user) # TO ADD THE MARKS
         student = self.context['student']
         subject = attrs.get('subject')
         exam_type = attrs.get("exam_type")
@@ -126,12 +108,6 @@ class AttendanceValidatorForDelete(serializers.Serializer):
         return value
     
     def validate(self, attrs):
-        # request = self.context.get('request')
-        # user = request.user
-
-        # if user.role not in ['ADMIN',"TEACHER"]:
-        #     raise serializers.ValidationError("only ADMIN or TEACHER CAN MARK THE ATTENDANCE")
-        
         attendance_date = attrs['date']
         if attendance_date > date.today():
             raise serializers.ValidationError("FUTURE attendance can't markable")

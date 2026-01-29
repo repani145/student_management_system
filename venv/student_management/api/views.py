@@ -337,10 +337,7 @@ class AttendanceView(APIView):
             if str(request.user.role).upper() not in ['ADMIN','TEACHER']:
                 raise ValueError("only Admin or Teacher can delete attendance")
 
-            serializer = validators.AttendanceValidatorForDelete(
-                data=data,
-                # context={"request": request}
-            )
+            serializer = validators.AttendanceValidatorForDelete(data=data)
 
             if not serializer.is_valid():
                 raise SerializerError(serializer.errors)

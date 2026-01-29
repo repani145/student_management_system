@@ -10,11 +10,6 @@ class CustomUserManager(BaseUserManager):
             raise ValueError("Password is required")
 
         user = self.model(username=username, role=role, **extra_fields)
-        # if role=="STUDENT":
-        #     # password = parent_phone_number[-4:] + roll_number
-        #     parent_phone_number = extra_fields.get("parent_phone_number")
-        #     roll_number = extra_fields.get("roll_number")
-        #     password = parent_phone_number[-4:] + roll_number
         user.set_password(password)
         user.save(using=self._db)
         return user

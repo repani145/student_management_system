@@ -7,7 +7,7 @@ urlpatterns= [
     path('mark-attendance/',views.AttendanceView.as_view(),name='mark-attendance'),
 
     # data fetch by student only
-    path("single-student/",views.StudentMarksView.as_view(),name='single-student'),
+    path("student-marks/",views.StudentMarksView.as_view(),name='single-student'),
     path('student-attendence/',views.StudentsAttendanceView.as_view(),name='student-attendence'),
 
     # admin ONLY
