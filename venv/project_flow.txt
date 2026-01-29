@@ -1,0 +1,10 @@
+authentication app:
+    1. custom user with roles
+
+api :
+- attendance
+- subjects
+- marks
+
+
+
