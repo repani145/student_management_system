@@ -1021,7 +1021,7 @@ class ReadMarksAttendance(APIView):
                 raise ValueError("flag is required (marks or attendance)")
 
             if flag == "marks":
-                queryset = models.Marks.objects.all().order_by("study_class","student","exam_type")
+                queryset = models.Marks.objects.all().order_by("student","exam_type")
 
                 study_class = request.query_params.get("study_class")
                 subject = request.query_params.get("subject")
@@ -1055,7 +1055,7 @@ class ReadMarksAttendance(APIView):
 
                 for obj in queryset.order_by("-marks"):
                     context["data"].append({
-                        "student": obj.student.roll_number,
+                        "roll_number": obj.student.roll_number,
                         "study_class": obj.student.study_class,
                         "subject": obj.subject,
                         "exam_type": obj.exam_type,
@@ -1077,7 +1077,7 @@ class ReadMarksAttendance(APIView):
 
                 for obj in queryset:
                     context["data"].append({
-                        "student":obj.student.roll_number,
+                        "roll_number":obj.student.roll_number,
                         "study_class":obj.student.study_class,
                         "date":obj.date,
                         "status":"present" if obj.status else "absent"
